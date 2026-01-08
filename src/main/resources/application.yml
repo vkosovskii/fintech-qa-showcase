@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: fintech-qa-showcase
+  main:
+    banner-mode: off
+
+test:
+  ui:
+    base-url: https://www.saucedemo.com
+    headless: true
+    timeout: 30000
+    browser: chromium
+    screenshot-on-failure: true
+
+  api:
+    coin-gecko-base-url: https://api.coingecko.com/api/v3
+    binance-base-url: https://api.binance.com/api/v3
+    reqres-base-url: https://reqres.in/api
+    connect-timeout: 10000
+    read-timeout: 30000
+
+  mobile:
+    android:
+      appium-server-url: http://localhost:4723
+      platform-version: "13.0"
+      device-name: Pixel_6_Pro
+    ios:
+      appium-server-url: http://localhost:4723
+      platform-version: "17.0"
+      device-name: iPhone 15 Pro
+
+  retry:
+    max-attempts: 3
+    initial-backoff-ms: 1000
+    backoff-multiplier: 2.0
+    max-backoff-ms: 30000
+
+logging:
+  level:
+    root: INFO
+    com.fintech.qa: DEBUG

@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: fintech-qa-showcase-test
+  main:
+    banner-mode: off
+
+test:
+  ui:
+    base-url: https://www.saucedemo.com
+    headless: true
+    timeout: 30000
+    browser: chromium
+    screenshot-on-failure: true
+
+  api:
+    coin-gecko-base-url: https://api.coingecko.com/api/v3
+    binance-base-url: https://api.binance.com/api/v3
+    reqres-base-url: https://reqres.in/api
+    connect-timeout: 10000
+    read-timeout: 30000
+
+  retry:
+    max-attempts: 3
+    initial-backoff-ms: 1000
+    backoff-multiplier: 2.0
+    max-backoff-ms: 30000
+
+logging:
+  level:
+    root: INFO
+    fintech.qa: DEBUG
+    org.springframework: WARN
+    com.github.tomakehurst.wiremock: WARN
